@@ -9,7 +9,7 @@ authors = [
 ]
 description = "Base code and installation of important packages for the blended intensive program 'Future of Coding'."
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.11"
 keywords = ["imitation learning", "blended intensive program", "IQLearn", "gym", "gymnasium"]
 dependencies = [
     'swig',
