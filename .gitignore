@@ -1,0 +1,5 @@
+*.npy
+**/__pycache__
+**/*.egg-info
+examples/runs
+*.agent

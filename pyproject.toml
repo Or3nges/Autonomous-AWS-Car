@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bip_imitation"
+authors = [
+    {name = "Tobias Kietreiber", email = "tobias.kietreiber@fhstp.ac.at"},
+]
+description = "Base code and installation of important packages for the blended intensive program 'Future of Coding'."
+readme = "README.md"
+requires-python = ">=3.12"
+keywords = ["imitation learning", "blended intensive program", "IQLearn", "gym", "gymnasium"]
+dependencies = [
+    'swig',
+    'gymnasium[box2d]',
+    'numpy',
+    'stable_baselines3',
+    'tqdm',
+    'pillow',
+    'numpy',
+    'tensorboard',
+    'imitation==1.0.1',
+    'rich',
+    'imitation_gym_wrappers @ git+https://git.nwt.fhstp.ac.at/lbkietreiber/imitation-gym-wrappers',
+]
+dynamic = ["version"]
