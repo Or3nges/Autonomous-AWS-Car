@@ -56,7 +56,7 @@ class CarRacingHeadless:
         try:
             # Always use rgb_array mode since we're handling display ourselves
             self.env = gym.make(
-                "InternalStateCarRacing", render_mode="rgb_array", continuous=True
+                "InternalStateCarRacing-v0", render_mode="rgb_array", continuous=True
             )
             self.last_observation, _ = self.env.reset()
             self.action = np.array([0.0, 0.0])  # [steer, gas, brake]
