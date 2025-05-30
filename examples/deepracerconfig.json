@@ -1,0 +1,73 @@
+{
+    "default_action": [
+        0,
+        0
+    ],
+    "wait_for_input": false,
+    "display_size": [
+        800,
+        600
+    ],
+    "reset_input": [
+        0,1,2,3,4,5,6,7,8,9,
+        "r"
+    ],
+    "keymap": {
+        "a": [
+            {
+                "dim": 1,
+                "value": -1.0
+            }
+        ],
+        "s": [
+            {
+                "dim": 0,
+                "value": -1.0
+            }
+        ],
+        "d": [
+            {
+                "dim": 1,
+                "value": 1.0
+            }
+        ],
+        "w": [
+            {
+                "dim": 0,
+                "value": 0.6
+            }
+        ]
+    },
+    "joystick": {
+        "axis": [
+            {
+                "index": 4,
+                "type": "linear_transform",
+                "dim": 0,
+                "args": {
+                    "low": 0.0,
+                    "high": 0.45
+                }
+            },
+            {
+                "index": 5,
+                "type": "linear_transform",
+                "dim": 0,
+                "args": {
+                    "low": 0,
+                    "high": -1.0
+                }
+            },
+            {
+                "index": 0,
+                "type": "polynomial_transform",
+                "dim": 1,
+                "args": {
+                    "low": 1,
+                    "high": -1,
+                    "exponent": 3
+                }
+            }
+        ]
+    }
+}
