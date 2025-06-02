@@ -23,7 +23,7 @@ class CarRacingControl:
         self.render_mode = "rgb_array"
         self.default_throttle = default_throttle
 
-    def start_car(self, ip=None, adapter=None) -> None:
+    def start_car(self, num, ip=None, adapter=None) -> None:
         """
         Start the CarRacing environment in a separate thread.
         """
@@ -32,7 +32,7 @@ class CarRacingControl:
             return
 
         num = 1
-        self.env = GymClient(f"deepracer-0{num}.dis.lab", 7340, adapter=adapter, ip=ip)
+        self.env = GymClient(f"deepracer-0{num}", 7340, adapter=adapter, ip=ip)
         self.last_observation, _ = self.env.reset()
         self.action = np.array([0.0, 0.0])
         self.running = True
@@ -162,15 +162,18 @@ class CarRacingControl:
     def get_observation(self) -> np.array:
         return self.last_observation
 
+    def get_image(self) -> np.array:
+        return self.env.render()
+
 
 # Create global instance for easy import
 car = CarRacingControl()
 
 
 # Expose the functions at the module level
-def start_car(adapter=None, ip=None):
+def start_car(num, adapter=None, ip=None):
     assert adapter or ip, "You have to give your ip adress!"
-    car.start_car(adapter=adapter, ip=ip)
+    car.start_car(num, adapter=adapter, ip=ip)
 
 
 def drive_forward():
@@ -211,6 +214,10 @@ def stop():
 
 def get_observation():
     return car.get_observation()
+
+
+def get_image():
+    return car.get_image()
 
 
 def apply_action():

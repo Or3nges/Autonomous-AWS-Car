@@ -9,6 +9,7 @@ from bip_imitation.envs.deepracer_manual_control import (
     drive_forward,
     drive_left,
     drive_right,
+    get_image,
     restart_race,
     start_car,
 )
@@ -16,7 +17,7 @@ from bip_imitation.envs.deepracer_manual_control import (
 # give your ip
 ip = ""
 # Start the car simulation
-start_car(ip=ip)
+start_car(num=1, ip=ip)
 
 # Now you can manually control the car by calling these functions
 # Try running each of these in a Python console or notebook:
@@ -86,6 +87,10 @@ time.sleep(0.5)
 # get information about the car
 obs = get_observation()
 print(obs)
+
+# get image
+image = get_image()
+print(image)
 
 # brake again
 brake()
