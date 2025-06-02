@@ -32,7 +32,7 @@ class CarRacingControl:
             return
 
         num = 1
-        self.env = GymClient(f"deepracer-0{num}", 7340, adapter=adapter, ip=ip)
+        self.env = GymClient(f"deepracer-0{num}.dis.lab", 7340, adapter=adapter, ip=ip)
         self.last_observation, _ = self.env.reset()
         self.action = np.array([0.0, 0.0])
         self.running = True
