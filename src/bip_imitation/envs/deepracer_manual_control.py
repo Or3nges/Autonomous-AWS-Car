@@ -3,6 +3,7 @@ from typing import Optional, Tuple, Union
 
 import gymnasium as gym
 import numpy as np
+from imitation_gym_wrappers.remote_gym_wrapper import GymClient
 
 
 class CarRacingControl:
@@ -22,7 +23,7 @@ class CarRacingControl:
         self.render_mode = "rgb_array"
         self.default_throttle = default_throttle
 
-    def start_car(self) -> None:
+    def start_car(self, ip=None, adapter=None) -> None:
         """
         Start the CarRacing environment in a separate thread.
         """
@@ -30,9 +31,8 @@ class CarRacingControl:
             print("Car is already running!")
             return
 
-        self.env = gym.make(
-            "CarRacing-v2", render_mode=self.render_mode, continuous=True
-        )
+        num = 1
+        self.env = GymClient(f"deepracer-0{num}.dis.lab", 7340, adapter=adapter, ip=ip)
         self.last_observation, _ = self.env.reset()
         self.action = np.array([0.0, 0.0])
         self.running = True
@@ -56,7 +56,11 @@ class CarRacingControl:
         if not self.running:
             print("Car is not running! Call start_car() first.")
             return
-        self.action = np.array([-1.0, 0.0])  # [steer, gas, brake]
+        self.action = np.array([-0.2, 0.0])
+        observation, reward, terminated, truncated, info = self.env.step(self.action)
+        self.last_observation = observation
+        time.sleep(0.5)
+        self.action = np.array([0.0, 0.0])
         observation, reward, terminated, truncated, info = self.env.step(self.action)
         self.last_observation = observation
         print("Braking!")
@@ -73,7 +77,7 @@ class CarRacingControl:
         if not self.running:
             print("Car is not running! Call start_car() first.")
             return
-        self.action = np.array([self.default_throttle, -1.0])  # [steer, gas, brake]
+        self.action = np.array([self.default_throttle, 1.0])  # [steer, gas, brake]
         observation, reward, terminated, truncated, info = self.env.step(self.action)
         self.last_observation = observation
         print("Turning left!")
@@ -86,7 +90,7 @@ class CarRacingControl:
         if not self.running:
             print("Car is not running! Call start_car() first.")
             return
-        self.action = np.array([self.default_throttle, 1.0])  # [steer, gas, brake]
+        self.action = np.array([self.default_throttle, -1.0])  # [steer, gas, brake]
         observation, reward, terminated, truncated, info = self.env.step(self.action)
         self.last_observation = observation
         print("Turning right!")
@@ -164,8 +168,9 @@ car = CarRacingControl()
 
 
 # Expose the functions at the module level
-def start_car():
-    car.start_car()
+def start_car(adapter=None, ip=None):
+    assert adapter or ip, "You have to give your ip adress!"
+    car.start_car(adapter=adapter, ip=ip)
 
 
 def drive_forward():
@@ -205,4 +210,8 @@ def stop():
 
 
 def get_observation():
-    car.get_observation()
+    return car.get_observation()
+
+
+def apply_action():
+    car.apply_action()
