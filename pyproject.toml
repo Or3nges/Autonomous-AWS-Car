@@ -23,5 +23,6 @@ dependencies = [
     'imitation==1.0.1',
     'rich',
     'imitation_gym_wrappers @ git+https://git.nwt.fhstp.ac.at/lbkietreiber/imitation-gym-wrappers',
+    'opencv-python',
 ]
 dynamic = ["version"]
