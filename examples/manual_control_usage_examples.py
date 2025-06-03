@@ -93,6 +93,7 @@ for _ in range(10):
     angle_to_2m = obs[2]
     angle_to_5m = obs[3]
     angle_to_10m = obs[4]
+    angle_to_30m = obs[4]
     angular_velocity = obs[5]
     velocity = obs[6]
 
