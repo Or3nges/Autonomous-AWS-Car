@@ -15,7 +15,7 @@ from bip_imitation.envs.deepracer_manual_control import (
 )
 
 # give your ip
-ip = ""
+ip = "10.203.14.134"
 # Start the car simulation
 start_car(num=1, ip=ip)
 

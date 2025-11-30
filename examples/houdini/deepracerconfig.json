@@ -1,0 +1,7 @@
+{
+  "display_size": [320, 240],
+  "max_fps": 30,
+  "default_action": [0.45, 0.0, 0.0],
+  "logging_enabled": true,
+  "log_dir": "robot_logs"
+}

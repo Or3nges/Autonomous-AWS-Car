@@ -218,6 +218,17 @@ class CarRacingHeadless:
         self.last_observation, _ = self.env.reset()
         print("Race restarted!")
 
+    def render(self) -> np.ndarray:
+        """
+        Render the current environment state as an RGB image.
+
+        Returns:
+            np.ndarray: The RGB image of the current state (96x96x3)
+        """
+        if not self.running or self.env is None:
+            return np.zeros((96, 96, 3), dtype=np.uint8)
+        return self.env.render()
+
     def get_image(self) -> np.ndarray:
         """
         Get the current observation image from the environment.
